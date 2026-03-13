@@ -1,0 +1,14 @@
+{
+  "name": "@jobright/chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsup src/background.ts src/contentScript.ts --format esm --dts --out-dir dist --minify",
+    "dev": "tsup src/background.ts src/contentScript.ts --watch --out-dir dist"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.266",
+    "tsup": "^8.0.1",
+    "typescript": "^5.4.0"
+  }
+}

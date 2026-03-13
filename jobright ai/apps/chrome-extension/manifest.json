@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Jobright Turbo Helper",
+  "version": "0.1.0",
+  "description": "Save jobs, tailor resumes, and send to the AI agent from any job board.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["*://*/*"],
+  "background": {
+    "service_worker": "dist/background.mjs",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Save to Jobright"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*", "http://*/*"],
+      "js": ["dist/contentScript.mjs"],
+      "run_at": "document_idle"
+    }
+  ]
+}
